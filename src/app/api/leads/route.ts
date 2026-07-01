@@ -15,7 +15,7 @@ function safeFilename(name: string) {
 async function saveUpload(file: File | null, kind: UploadAsset["kind"]) {
   if (!file || file.size === 0) return null;
 
-  const bytes = Buffer.from(await file.arrayBuffer());
+  const bytes = new Uint8Array(await file.arrayBuffer());
   const id = crypto.randomUUID();
   const filename = `${id}-${safeFilename(file.name || `${kind}.png`)}`;
 
@@ -25,7 +25,7 @@ async function saveUpload(file: File | null, kind: UploadAsset["kind"]) {
       id,
       kind,
       filename,
-      url: `data:${contentType};base64,${bytes.toString("base64")}`,
+      url: `data:${contentType};base64,${Buffer.from(bytes).toString("base64")}`,
       uploadedAt: new Date().toISOString()
     } satisfies UploadAsset;
   }
