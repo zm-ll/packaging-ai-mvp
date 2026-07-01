@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+dist
+.DS_Store
+.pnpm-store
+.env
+.env*.local
+data/db.json
+public/uploads/*
+!public/uploads/.gitkeep
